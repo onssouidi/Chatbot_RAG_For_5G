@@ -1,0 +1,18 @@
+# Python bytecode and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+ENV/
+
+# Bundled models, runtimes, and local dependencies (large binary assets)
+/work/
+
+# Generated temporary index files and logs
+/artifacts/*.tmp
+/artifacts/*.building
+*.log
+
+# Operating-system files
+.DS_Store
+Thumbs.db

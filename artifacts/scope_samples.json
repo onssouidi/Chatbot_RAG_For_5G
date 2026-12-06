@@ -1,0 +1,20 @@
+[
+  {
+    "specification": "TS 23.501",
+    "release": 18,
+    "version": "18.12.0",
+    "section": "1",
+    "title": "Scope",
+    "source": "ts_123501v181200p.pdf",
+    "text": "The present document defines the Stage 2 system architecture for the 5G System. The 5G System provides data\nconnectivity and services.\nThis specification covers both roaming and non-roaming scenarios in all aspects, including interworking between 5GS\nand EPS, mobility within 5GS, QoS, policy control and charging, authentication and in general 5G System wide\nfeatures e.g. SMS, Location Services, Emergency Services.\nITU-T Recommendation I.130 [11] describes a three-stage method for characterisation of telecommunication services\nand ITU-T Recommendation Q.65 [12] defines Stage 2 of the method.\nTS 23.502 [3] contains the stage 2 procedures and flows for 5G System and it is a companion specification to this\nspecification.\nTS 23.503 [45] contains the stage 2 Policy Control and Charging architecture for 5G System and it is a companion\nspecification to this specification."
+  },
+  {
+    "specification": "TS 24.501",
+    "release": 18,
+    "version": "18.14.0",
+    "section": "1",
+    "title": "Scope",
+    "source": "24501-ie0.docx",
+    "text": "The present document specifies the non-access stratum (NAS) procedures in the 5G system (5GS) used by the protocols for:\n-\tmobility management between the user equipment (UE) and the access and mobility management function (AMF) for both 3GPP access and non-3GPP access; and\n-\tsession management between the user equipment (UE) and the session management function (SMF) for both 3GPP access and non-3GPP access.\nThe 5GS mobility management (5GMM) protocol defined in the present document provides procedures for the control of mobility when the user equipment (UE) is using the NG radio access network (NG-RAN), non-3GPP access network, or both. The 5GMM protocol also provides control of security for the NAS protocols.\nThe 5GS session management (5GSM) protocol defined in the present document provides procedures for the handling of 5GS PDU sessions. Together with the bearer control provided by the access stratum, this protocol is used for the control of user-plane resources.\nFor both NAS protocols the present document specifies procedures for the support of inter-system mobility between the NG-RAN and the evolved universal terrestrial radio access (E-UTRAN), between the NG-RAN and the non-3GPP access network connected to the EPC, and between the non-3GPP access network connected to the 5G core network (5GCN) and the E-UTRAN.\nFor both NAS protocols the present document specifies procedures for the support of mobility between the NG-RAN and the non-3GPP access network connected to the 5GCN.\nIn addition, the present document specifies the procedures in the 5GS for UE policy delivery service between the UE and the policy control function (PCF) for both 3GPP access and non-3GPP access.\nThe present document is applicable to the UE, the access and mobility management function (AMF), the session management function (SMF), and the PCF in the 5GS.\nThe clauses and clauses in the present document are common for both 3GPP access and non-3GPP access unless it is explicitly stated that they apply to 3GPP access only or non-3GPP access only."
+  }
+]

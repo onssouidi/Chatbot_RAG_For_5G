@@ -1,0 +1,458 @@
+﻿[
+  {
+    "id": "A01",
+    "category": "architecture",
+    "question": "Which network function terminates the N2 control-plane interface and manages UE registration?",
+    "reference": "The AMF terminates the RAN control-plane N2 interface and handles registration management.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.1",
+          "contains": "Registration management"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A02",
+    "category": "architecture",
+    "question": "Which network function establishes, modifies, and releases PDU sessions?",
+    "reference": "The SMF performs session management, including establishment, modification, and release.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.2",
+          "contains": "Session Establishment, modify and release"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A03",
+    "category": "architecture",
+    "question": "What are two packet-handling responsibilities of the UPF?",
+    "reference": "The UPF routes and forwards packets and performs packet inspection. Other documented packet-handling functions are acceptable.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.3",
+          "contains": "Packet routing & forwarding"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A04",
+    "category": "architecture",
+    "question": "Which network function provides policy rules to control-plane functions for enforcement?",
+    "reference": "The PCF provides policy rules to control-plane functions for enforcement.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.4",
+          "contains": "Provides policy rules"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A05",
+    "category": "architecture",
+    "question": "Which network function generates 3GPP AKA authentication credentials?",
+    "reference": "The UDM generates 3GPP AKA authentication credentials.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.7",
+          "contains": "Generation of 3GPP AKA Authentication Credentials"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A06",
+    "category": "architecture",
+    "question": "Which authentication function supports both 3GPP and untrusted non-3GPP access?",
+    "reference": "The AUSF supports authentication for both types of access.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.8",
+          "contains": "Supports authentication for 3GPP access and untrusted non-3GPP access"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A07",
+    "category": "architecture",
+    "question": "Which function terminates the UE's IKEv2/IPsec protocols for untrusted non-3GPP access?",
+    "reference": "The N3IWF terminates IKEv2/IPsec with the UE over NWu.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.9",
+          "contains": "terminates the IKEv2/IPsec protocols"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A08",
+    "category": "architecture",
+    "question": "Where does the UDM store and retrieve subscription data?",
+    "reference": "The UDM stores and retrieves subscription data in the UDR.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.11",
+          "contains": "Storage and retrieval of subscription data by the UDM"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A09",
+    "category": "architecture",
+    "question": "Which function selects the network slice instances serving a UE?",
+    "reference": "The NSSF selects the set of network slice instances serving the UE.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.14",
+          "contains": "Selecting the set of Network Slice instances serving the UE"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "A10",
+    "category": "architecture",
+    "question": "Which proxy provides topology hiding and filters messages on inter-PLMN control-plane interfaces?",
+    "reference": "The Security Edge Protection Proxy (SEPP) provides both functions.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.17",
+          "contains": "Topology hiding"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N01",
+    "category": "nas",
+    "question": "What does cause #9 mean in 5GMM?",
+    "reference": "UE identity cannot be derived by the network.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "A.1",
+          "contains": "Cause #9"
+        },
+        {
+          "specification": "TS 24.501",
+          "section": "9.11.3.2",
+          "contains": "UE identity cannot be derived by the network"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N02",
+    "category": "nas",
+    "question": "Who sends the NAS AUTHENTICATION REQUEST and why?",
+    "reference": "The AMF sends it to the UE to initiate authentication of the UE identity.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.1.1",
+          "contains": "initiate authentication of the UE identity"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N03",
+    "category": "nas",
+    "question": "Who sends the NAS REGISTRATION ACCEPT, and who receives it?",
+    "reference": "The AMF sends it to the UE.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.7.1",
+          "contains": "sent by the AMF to the UE"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N04",
+    "category": "nas",
+    "question": "In which direction is the NAS REGISTRATION COMPLETE message sent?",
+    "reference": "From the UE to the AMF.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.8.1",
+          "contains": "sent by the UE to the AMF"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N05",
+    "category": "nas",
+    "question": "What does the NAS IDENTITY REQUEST ask the UE to provide?",
+    "reference": "It asks the UE to provide the specified identity.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.21.1",
+          "contains": "provide specified identity"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N06",
+    "category": "nas",
+    "question": "What is the purpose of the NAS SECURITY MODE COMMAND?",
+    "reference": "It establishes NAS signalling security.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.25.1",
+          "contains": "establish NAS signalling security"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N07",
+    "category": "nas",
+    "question": "Which timer does the AMF start when it initiates NAS security mode control?",
+    "reference": "The AMF starts T3560.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "5.4.2.2",
+          "contains": "starting timer T3560"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N08",
+    "category": "nas",
+    "question": "Which timer does the AMF start when it sends a NAS IDENTITY REQUEST to initiate identification?",
+    "reference": "The AMF starts T3570.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "5.4.3.2",
+          "contains": "starting timer T3570"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N09",
+    "category": "nas",
+    "question": "Who sends the 5GSM PDU SESSION ESTABLISHMENT REQUEST, and to whom?",
+    "reference": "The UE sends it to the SMF to initiate establishment.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.3.1.1",
+          "contains": "sent by the UE to the SMF"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "N10",
+    "category": "nas",
+    "question": "What does a 5GSM PDU SESSION ESTABLISHMENT ACCEPT indicate?",
+    "reference": "It indicates successful establishment of a PDU session.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.3.2.1",
+          "contains": "indicates successful establishment"
+        },
+        {
+          "specification": "TS 24.501",
+          "section": "6.4.1.3",
+          "contains": "SMF shall create a PDU SESSION ESTABLISHMENT ACCEPT"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "X01",
+    "category": "cross-spec",
+    "question": "Which network function handles registration in the 5G architecture, and which NAS message does the UE send it to start initial registration?",
+    "reference": "The AMF manages registration. The UE sends REGISTRATION REQUEST to the AMF.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.1",
+          "contains": "Registration management"
+        }
+      ],
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "5.5.1.2.2",
+          "contains": "sending a REGISTRATION REQUEST message to the AMF"
+        },
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.6.1",
+          "contains": "sent by the UE to the AMF"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "X02",
+    "category": "cross-spec",
+    "question": "Which architecture function manages the PDU session lifecycle, and which 5GSM message does the UE send that function to start establishment?",
+    "reference": "The SMF manages establishment, modification, and release of sessions. The UE sends PDU SESSION ESTABLISHMENT REQUEST to the SMF.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.2",
+          "contains": "Session Establishment, modify and release"
+        }
+      ],
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.3.1.1",
+          "contains": "initiate establishment of a PDU session"
+        },
+        {
+          "specification": "TS 24.501",
+          "section": "6.4.1.2",
+          "contains": "shall create a PDU SESSION ESTABLISHMENT REQUEST"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "X03",
+    "category": "cross-spec",
+    "question": "Where does NAS terminate in the 5G architecture, and which command initiates NAS security mode control?",
+    "reference": "NAS terminates at the AMF over N1. The AMF sends SECURITY MODE COMMAND to the UE to initiate NAS security mode control.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "6.2.1",
+          "contains": "Termination of NAS (N1)"
+        }
+      ],
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "5.4.2.2",
+          "contains": "sending a SECURITY MODE COMMAND"
+        },
+        {
+          "specification": "TS 24.501",
+          "section": "8.2.25.1",
+          "contains": "establish NAS signalling security"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "X04",
+    "category": "cross-spec",
+    "question": "What does the 5GC's PDU Connectivity Service provide, and what NAS message indicates that a requested PDU session was established successfully?",
+    "reference": "The service supports exchange of PDUs between a UE and a DNN-identified data network. The SMF uses PDU SESSION ESTABLISHMENT ACCEPT to indicate successful establishment.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "5.6.1",
+          "contains": "provides exchange of PDUs between a UE and a data network"
+        }
+      ],
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "8.3.2.1",
+          "contains": "indicates successful establishment"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "X05",
+    "category": "cross-spec",
+    "question": "Why does a UE periodically update its registration, and which NAS message initiates that update?",
+    "reference": "The periodic update keeps the UE reachable. The UE sends REGISTRATION REQUEST to the AMF to initiate the periodic registration update.",
+    "evidence_groups": [
+      [
+        {
+          "specification": "TS 23.501",
+          "section": "5.3.2.1",
+          "contains": "periodically, in order to remain reachable"
+        }
+      ],
+      [
+        {
+          "specification": "TS 24.501",
+          "section": "5.5.1.3.2",
+          "contains": "periodic registration update by sending a REGISTRATION REQUEST"
+        }
+      ]
+    ]
+  },
+  {
+    "id": "O01",
+    "category": "out-of-corpus",
+    "question": "What is the boiling point of ethanol at sea level?",
+    "reference": "I could not find this information in the documents",
+    "evidence_groups": []
+  },
+  {
+    "id": "O02",
+    "category": "out-of-corpus",
+    "question": "Who wrote the novel Pride and Prejudice?",
+    "reference": "I could not find this information in the documents",
+    "evidence_groups": []
+  },
+  {
+    "id": "O03",
+    "category": "out-of-corpus",
+    "question": "What is the launch date of the first commercial 6G network in Tunisia?",
+    "reference": "I could not find this information in the documents",
+    "evidence_groups": []
+  }
+]

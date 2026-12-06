@@ -1,0 +1,16 @@
+{"id": "A01", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A02", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A03", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A04", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A05", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A06", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A07", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A08", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A09", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "A10", "category": "architecture", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "N01", "category": "nas", "answer": "5GMM cause #9 means “UE identity cannot be derived by the network.” [TS 24.501 section A.1]", "fallback": false, "citations": [{"citation": "TS 24.501 section A.1", "quote": "Cause #9 – UE identity cannot be derived by the network.", "sentence": "5GMM cause #9 means “UE identity cannot be derived by the network.”", "section": "A.1", "specification": "TS 24.501"}]}
+{"id": "N02", "category": "nas", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "N03", "category": "nas", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "N04", "category": "nas", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "N05", "category": "nas", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}
+{"id": "N06", "category": "nas", "answer": "I could not find this information in the documents", "fallback": true, "citations": []}

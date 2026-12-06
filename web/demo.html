@@ -1,0 +1,151 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5G Specifications Assistant</title>
+<style>
+:root { color-scheme: light; font-family: "Segoe UI", system-ui, sans-serif; color: #18273b; background: #f3f6fa; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #10233b; color: white; padding: 32px 24px; }
+.wrap { width: min(1100px, calc(100% - 48px)); margin: 0 auto; }
+header .wrap { width: min(1100px, 100%); }
+h1 { margin: 0 0 8px; font-size: clamp(25px, 4vw, 39px); letter-spacing: -.035em; }
+header p { color: #c7d6e8; margin: 0; line-height: 1.5; }
+main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 22px; padding: 28px 0; align-items: start; }
+section, aside { background: white; border: 1px solid #dce5ef; border-radius: 14px; padding: 23px; }
+h2, label { display: block; font-size: 18px; margin: 0 0 12px; font-weight: 650; }
+textarea { width: 100%; resize: vertical; min-height: 98px; border: 1px solid #a9bad0; border-radius: 9px; padding: 12px; font: inherit; color: inherit; }
+button { font: inherit; cursor: pointer; border-radius: 8px; }
+textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #216bc4; outline-offset: 3px; }
+.primary { background: #18529a; color: white; border: 1px solid #18529a; font-weight: 650; padding: 9px 18px; }
+.primary:disabled { opacity: .6; cursor: wait; }
+.actions { display: flex; align-items: center; gap: 12px; margin: 12px 0 18px; }
+#status { color: #455d77; font-size: .9rem; }
+.examples { display: flex; gap: 7px; flex-wrap: wrap; margin: 0; }
+.example { background: #edf4ff; border: 1px solid #d4e3f7; color: #173c69; padding: 6px 9px; text-align: left; font-size: .85rem; }
+.example:hover { background: #e0edff; }
+#answer-area { margin-top: 22px; border-top: 1px solid #dce5ef; padding-top: 18px; }
+#answer-text, blockquote, .excerpt { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+#answer-text { margin: 0; }
+.error { color: #9b1b28; }
+.muted { color: #50627a; line-height: 1.5; font-size: .92rem; }
+details { border: 1px solid #dde6f0; border-radius: 9px; margin-top: 10px; padding: 11px; }
+summary { cursor: pointer; color: #18457c; font-weight: 650; overflow-wrap: anywhere; }
+blockquote { margin: 10px 0; padding: 8px 10px; background: #f4f7fb; border-left: 3px solid #6084b2; font-size: .91rem; }
+.excerpt { font-size: .86rem; max-height: 18rem; overflow: auto; }
+dl { margin: 13px 0 0; display: grid; line-height: 1.45; gap: 3px; }
+dt { font-weight: 650; font-size: .9rem; }
+dd { margin: 0 0 8px; }
+@media (max-width: 740px) { main { grid-template-columns: 1fr; } .wrap { width: calc(100% - 28px); } section, aside { padding: 17px; } header { padding: 24px 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>5G Specifications Assistant</h1>
+    <p>Ask about 5G system architecture or NAS signalling. Each answer includes section citations.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-label="Chatbot">
+    <form id="question-form">
+      <label for="question">Ask a question in English</label>
+      <textarea id="question" maxlength="600" required placeholder="What does the User Plane Function do?"></textarea>
+      <div class="actions">
+        <button class="primary" id="submit" type="submit">Ask</button>
+        <span id="status" role="status"></span>
+      </div>
+      <div class="examples" aria-label="Example questions">
+        <button class="example" type="button" data-question="What does the User Plane Function do?">UPF responsibilities</button>
+        <button class="example" type="button" data-question="What does cause #9 mean in 5GMM?">5GMM cause #9</button>
+        <button class="example" type="button" data-question="What is the boiling point of ethanol at sea level?">Outside the corpus</button>
+      </div>
+    </form>
+    <div id="answer-area" hidden aria-live="polite">
+      <h2>Answer</h2>
+      <p id="answer-text"></p>
+    </div>
+  </section>
+  <aside aria-labelledby="sources-heading">
+    <h2 id="sources-heading">Sources</h2>
+    <div id="sources"><p class="muted">Ask a question to see the supporting excerpts.</p></div>
+    <dl class="muted" aria-label="Indexed specifications">
+      <dt>TS 23.501 · v18.12.0</dt><dd>5G system architecture</dd>
+      <dt>TS 24.501 · v18.14.0</dt><dd>5G NAS protocol</dd>
+    </dl>
+  </aside>
+</main>
+<script>
+const form = document.querySelector("#question-form");
+const field = document.querySelector("#question");
+const ask = document.querySelector("#submit");
+const status = document.querySelector("#status");
+const answerArea = document.querySelector("#answer-area");
+const answerText = document.querySelector("#answer-text");
+const sources = document.querySelector("#sources");
+
+function add(parent, tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+document.querySelectorAll("[data-question]").forEach(button => {
+  button.addEventListener("click", () => {
+    field.value = button.dataset.question;
+    field.focus();
+  });
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const question = field.value.trim();
+  if (!question || ask.disabled) return;
+  ask.disabled = true;
+  status.textContent = "Searching and checking evidence…";
+  answerArea.hidden = true;
+  sources.replaceChildren();
+  add(sources, "p", "Waiting for the answer…", "muted");
+  try {
+    const response = await fetch("/api/answer", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "The request failed.");
+    answerText.className = "";
+    answerText.textContent = data.answer;
+    sources.replaceChildren();
+    if (!data.sources.length) add(sources, "p", "No supporting excerpt was verified.", "muted");
+    for (const item of data.sources) {
+      const details = add(sources, "details", "");
+      add(details, "summary", item.specification + " §" + item.section + " · " + item.title);
+      add(details, "blockquote", item.quote);
+      const page = item.pdf_page_start ? " · PDF page " + item.pdf_page_start : "";
+      add(details, "p", "v" + item.version + " · " + item.source + page, "muted");
+      if (item.excerpt.trim() !== item.quote.trim()) {
+        add(details, "p", "Retrieved passage", "muted");
+        add(details, "div", item.excerpt, "excerpt");
+      }
+    }
+    status.textContent = data.found ? "Answer ready" : "No supported answer";
+  } catch (error) {
+    answerText.className = "error";
+    answerText.textContent = error.message || "The local demo could not be reached.";
+    sources.replaceChildren();
+    add(sources, "p", "Sources will appear after a successful request.", "muted");
+    status.textContent = "Request failed";
+  } finally {
+    answerArea.hidden = false;
+    ask.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
+
